@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COAST CAFE 海岸咖啡馆 - 官方网站</title>
+    
+    <!-- Tailwind CSS 3.3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;900&family=Noto+Sans+SC:wght@300;500;900&display=swap" rel="stylesheet">
+
+    <!-- Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        xblack: '#000000',
+                        xdark: '#16181c',
+                        xgray: '#71767b',
+                        xblue: '#1d9bf0',
+                        xbluehover: '#1a8cd8',
+                        xpurple: '#946ce6', // Afdian color style
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans SC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1d9bf0;
+        }
+
+        /* Grid Item Base */
+        .bento-item {
+            background-color: #000000;
+            border: 1px solid #2f3336;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .bento-item:hover {
+            border-color: #1d9bf0;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(29, 155, 240, 0.1);
+        }
+
+        /* Special hover for Afdian */
+        .bento-item.afdian:hover {
+            border-color: #946ce6;
+            box-shadow: 0 10px 30px -10px rgba(148, 108, 230, 0.2);
+        }
+
+        /* Animation classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-panel {
+            background: rgba(22, 24, 28, 0.8);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-panel border-b border-[#2f3336]">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-mug-hot text-xblue text-xl"></i>
+                <span class="font-black text-xl tracking-tighter uppercase">Coast Cafe</span>
+            </div>
+            <div class="flex items-center gap-6 text-sm font-bold text-xgray">
+                <a href="#overview" class="hover:text-white transition-colors hidden md:block">简介 INTRO</a>
+                <a href="#characters" class="hover:text-white transition-colors hidden md:block">角色 CHARACTERS</a>
+                <a href="https://afdian.com/a/coastcafe" target="_blank" class="text-xpurple hover:text-white transition-colors">
+                    <i class="fa-solid fa-bolt mr-1"></i>赞助
+                </a>
+                <a href="#download" class="bg-white text-black px-4 py-2 rounded-full hover:bg-xblue hover:text-white transition-colors">
+                    下载 DOWNLOAD
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Grid Container -->
+    <main class="pt-24 pb-20 px-4 md:px-8 max-w-[1400px] mx-auto">
+        
+        <!-- BENTO GRID -->
+        <div class="grid grid-cols-1 md:grid-cols-6 md:grid-rows-auto gap-4 md:gap-6">
+
+            <!-- 1. HERO TITLE (Spans 4 cols) -->
+            <div class="bento-item col-span-1 md:col-span-4 p-8 md:p-12 flex flex-col justify-between min-h-[380px] relative group reveal">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-xblue opacity-10 blur-[80px] rounded-full pointer-events-none"></div>
+                
+                <div>
+                    <h5 class="text-xblue font-bold tracking-widest text-xs mb-2 border border-xblue/30 inline-block px-2 py-1 rounded uppercase">Immersive VN</h5>
+                    <h1 class="text-5xl md:text-7xl font-black mb-2 text-white tracking-tighter uppercase">
+                        Coast Cafe
+                    </h1>
+                    <h2 class="text-2xl md:text-3xl font-light text-xgray tracking-tight">
+                        海岸咖啡馆
+                    </h2>
+                </div>
+
+                <div class="mt-8 max-w-lg z-10">
+                    <p class="text-xl md:text-2xl font-bold leading-snug mb-4 text-white">
+                        “回到生活本身。”
+                    </p>
+                    <p class="text-xgray text-sm md:text-base leading-relaxed">
+                        工作、友情、爱意——都藏在每日的日常里。<br>
+                        <span class="text-xs opacity-50">WORK, FRIENDSHIP, LOVE - HIDDEN IN DAILY LIFE.</span>
+                    </p>
+                </div>
+                
+                <i class="fa-solid fa-water absolute bottom-[-20px] right-[-20px] text-[180px] text-[#16181c] group-hover:text-[#1d2026] transition-colors duration-500 rotate-12 pointer-events-none"></i>
+            </div>
+
+            <!-- 2. GAME INTRO TEXT (Replaces Data Module, Spans 2 cols) -->
+            <div id="overview" class="bento-item col-span-1 md:col-span-2 p-8 bg-[#0a0a0a] flex flex-col justify-center reveal delay-100">
+                <div class="mb-4">
+                    <i class="fa-solid fa-quote-left text-xblue text-2xl mb-2"></i>
+                    <h3 class="font-bold text-lg text-white">剧情概要</h3>
+                    <p class="text-[10px] text-xgray uppercase tracking-wider">Synopsis</p>
+                </div>
+                
+                <div class="prose prose-invert text-sm text-gray-300 leading-relaxed text-justify">
+                    <p class="mb-4 font-bold text-white">
+                        《海岸咖啡馆》是一款以现代海滨小镇为舞台的沉浸式剧情恋爱游戏。
+                    </p>
+                    <p>
+                        玩家将扮演一名从城市回到故乡的设计师，在与数位性格迥异的兽人角色相遇、同行、分歧、和解的过程中，重新梳理人生方向，也逐渐触碰被埋藏已久的情感。
+                    </p>
+                    <p class="mt-4 pt-4 border-t border-[#2f3336] text-xblue font-medium">
+                        他们的出现，让海岸咖啡馆成为你的第二个家。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3. STORY BACKGROUND (Spans 3 cols) -->
+            <div class="bento-item col-span-1 md:col-span-3 p-8 relative overflow-hidden reveal">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-xblue to-transparent"></div>
+                
+                <h3 class="text-2xl font-black mb-6">故事背景 <span class="text-base font-normal text-xgray ml-2">BACKGROUND</span></h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-4 text-sm text-gray-300 leading-relaxed">
+                        <p>
+                            <strong class="text-white">从喧嚣城市退回海边小镇珀汐湾。</strong><br>
+                            带着些许失败感，也带着对未来的犹豫。在海浪声与咖啡香气里，你结识了几位截然不同的伙伴。
+                        </p>
+                    </div>
+                    <div class="relative h-full min-h-[100px] bg-[#16181c] rounded-xl p-4 flex items-center justify-center border border-[#2f3336]">
+                        <i class="fa-solid fa-location-dot text-3xl text-xblue mr-3"></i>
+                        <div>
+                            <div class="text-xs text-xgray uppercase">Current Location</div>
+                            <div class="text-xl font-bold">Poxi Bay</div>
+                            <div class="text-xs text-white/50">Lat: 24.5° N / Ocean Side</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. CHARACTERS (Spans 3 cols) -->
+            <div id="characters" class="bento-item col-span-1 md:col-span-3 p-8 reveal delay-100">
+                <h3 class="text-2xl font-black mb-6">角色档案 <span class="text-base font-normal text-xgray ml-2">CHARACTERS</span></h3>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <!-- Character 1: Ino -->
+                    <div class="bg-[#16181c] p-4 rounded-xl border border-[#2f3336] hover:bg-[#1d1f23] transition-colors group">
+                        <div class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center mb-3 font-bold text-lg group-hover:scale-110 transition-transform">
+                            I
+                        </div>
+                        <h4 class="font-bold text-white">Ino 伊诺</h4>
+                        <p class="text-xs text-xgray mt-1">白虎咖啡师</p>
+                        <p class="text-[10px] text-xblue mt-2 uppercase">Cool & Restrained</p>
+                    </div>
+
+                    <!-- Character 2: Guide -->
+                    <div class="bg-[#16181c] p-4 rounded-xl border border-[#2f3336] hover:bg-[#1d1f23] transition-colors group">
+                        <div class="w-10 h-10 rounded-full bg-xblue text-white flex items-center justify-center mb-3 font-bold text-lg group-hover:scale-110 transition-transform">
+                            G
+                        </div>
+                        <h4 class="font-bold text-white">Guide 盖德</h4>
+                        <p class="text-xs text-xgray mt-1">沉稳店长</p>
+                        <p class="text-[10px] text-xblue mt-2 uppercase">Mature Leader</p>
+                    </div>
+
+                    <!-- Character 3: Bear -->
+                    <div class="bg-[#16181c] p-4 rounded-xl border border-[#2f3336] hover:bg-[#1d1f23] transition-colors group">
+                        <div class="w-10 h-10 rounded-full bg-orange-500 text-white flex items-center justify-center mb-3 font-bold text-lg group-hover:scale-110 transition-transform">
+                            B
+                        </div>
+                        <h4 class="font-bold text-white">Bear 贝尔</h4>
+                        <p class="text-xs text-xgray mt-1">憨厚面包师</p>
+                        <p class="text-[10px] text-xblue mt-2 uppercase">Reliable & Warm</p>
+                    </div>
+
+                    <!-- Character 4: Light -->
+                    <div class="bg-[#16181c] p-4 rounded-xl border border-[#2f3336] hover:bg-[#1d1f23] transition-colors group">
+                        <div class="w-10 h-10 rounded-full bg-yellow-400 text-black flex items-center justify-center mb-3 font-bold text-lg group-hover:scale-110 transition-transform">
+                            L
+                        </div>
+                        <h4 class="font-bold text-white">Light 莱特</h4>
+                        <p class="text-xs text-xgray mt-1">阳光德牧</p>
+                        <p class="text-[10px] text-xblue mt-2 uppercase">Happy Talent</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. GAMEPLAY (Spans 2 cols) -->
+            <div class="bento-item col-span-1 md:col-span-2 p-6 flex flex-col reveal">
+                <h3 class="text-xl font-black mb-4">玩法架构</h3>
+                <div class="space-y-4 flex-grow">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-code-branch text-xblue mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-sm">多分支叙事</h4>
+                            <p class="text-xs text-xgray">依选择分流角色线，推动专属剧情。</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fa-regular fa-heart text-xblue mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-sm">情感弧光</h4>
+                            <p class="text-xs text-xgray">关系随选择推进、冷却或突破。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. FEATURES (Spans 2 cols) -->
+            <div class="bento-item col-span-1 md:col-span-2 p-6 reveal delay-100">
+                <h3 class="text-xl font-black mb-4">游戏特色</h3>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-center justify-between border-b border-[#2f3336] pb-2">
+                        <span>立体角色塑造</span>
+                        <i class="fa-solid fa-check text-xblue text-xs"></i>
+                    </li>
+                    <li class="flex items-center justify-between border-b border-[#2f3336] pb-2">
+                        <span>生活感海岸小镇</span>
+                        <i class="fa-solid fa-check text-xblue text-xs"></i>
+                    </li>
+                    <li class="flex items-center justify-between pb-2">
+                        <span>多线多结局</span>
+                        <i class="fa-solid fa-check text-xblue text-xs"></i>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 7. AFDIAN SPONSOR (New Module, Spans 2 cols) -->
+            <a href="https://afdian.com/a/coastcafe" target="_blank" class="bento-item afdian col-span-1 md:col-span-2 p-6 flex flex-col justify-center items-center text-center cursor-pointer group bg-[#120f1a] reveal delay-200">
+                <div class="w-12 h-12 rounded-full bg-xpurple/20 flex items-center justify-center mb-3 group-hover:bg-xpurple group-hover:text-white transition-colors text-xpurple">
+                    <i class="fa-solid fa-bolt text-xl"></i>
+                </div>
+                <h3 class="text-xl font-black text-white mb-1">支持创作</h3>
+                <p class="text-xs text-gray-400 mb-4">Support on Afdian</p>
+                <span class="text-xs text-xpurple border border-xpurple/50 px-3 py-1 rounded-full group-hover:bg-xpurple group-hover:text-white transition-all">
+                    点击前往赞助 <i class="fa-solid fa-arrow-right ml-1"></i>
+                </span>
+            </a>
+
+            <!-- 8. THEME CORE (Full Width Strip) -->
+            <div class="bento-item col-span-1 md:col-span-6 p-8 flex flex-col items-center justify-center text-center bg-gradient-to-r from-[#16181c] to-black reveal">
+                <p class="font-medium text-xl md:text-2xl text-gray-200 italic font-serif">
+                    “当你终于停下来，谁会愿意坐在你身旁？当你学着变好，谁又能把你放回生活里？”
+                </p>
+            </div>
+
+            <!-- 9. DOWNLOAD & CTA (Full Width) -->
+            <div id="download" class="bento-item col-span-1 md:col-span-6 p-8 md:p-16 flex flex-col md:flex-row items-center justify-between bg-xblue relative overflow-hidden reveal">
+                <!-- Background deco -->
+                <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4yKSIvPjwvc3ZnPg==')] opacity-30"></div>
+                
+                <div class="z-10 text-center md:text-left mb-8 md:mb-0">
+                    <h2 class="text-4xl md:text-6xl font-black text-white mb-2 tracking-tighter">即刻启程</h2>
+                    <p class="text-blue-100 text-lg">前往珀汐湾的单程票已经备好。</p>
+                    <div class="mt-4 flex items-center gap-4 justify-center md:justify-start">
+                        <div class="bg-black/20 backdrop-blur px-4 py-2 rounded text-sm border border-white/20">
+                            <span class="opacity-70">访问码：</span>
+                            <span class="font-mono font-bold text-xl select-all">k804</span>
+                        </div>
+                        <div class="bg-black/20 backdrop-blur px-4 py-2 rounded text-sm border border-white/20">
+                            <span class="opacity-70">抖音关注：</span>
+                            <span class="font-bold select-all">Chanvince06</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="z-10 flex flex-col gap-3 w-full md:w-auto">
+                    <a href="https://115cdn.com/s/swwv59x33pk?password=k804#" target="_blank" class="group relative bg-white text-xblue font-black text-xl px-12 py-5 rounded-full hover:scale-105 transition-all shadow-xl flex items-center justify-center gap-3">
+                        <span>立即下载</span>
+                        <i class="fa-solid fa-download group-hover:translate-y-1 transition-transform"></i>
+                    </a>
+                    <p class="text-center text-blue-200 text-xs">Version 1.0.0 | Android & iOS | 115CDN High Speed</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[#2f3336] bg-black py-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0 text-center md:text-left">
+                <h4 class="font-black text-2xl tracking-tighter uppercase">Coast Cafe</h4>
+                <p class="text-xgray text-sm mt-2">© 2024-2025 Coastline Studio. All rights reserved.</p>
+            </div>
+            <div class="flex gap-6 text-2xl">
+                <a href="https://www.douyin.com/user/MS4wLjABAAAA0J9J1mfWuvEWDLX5Vz2YjYlqJuJI5WJM6qEWxukveWtmcuPgyt5EA6c5DZvE3rfl?from_tab_name=main" target="_blank" class="text-white hover:text-xblue transition-colors">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 50;
+
+            revealElements.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add("active");
+                }
+            });
+        };
+
+        window.addEventListener("scroll", revealOnScroll);
+        // Trigger once on load
+        revealOnScroll();
+    </script>
+</body>
+</html>
